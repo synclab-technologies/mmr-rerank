@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mmr-rerank"
+version = "0.1.0"
+description = "Maximal Marginal Relevance reranking for RAG pipelines — greedy diversified selection with configurable λ."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "synclab-technologies" }]
+keywords = ["mmr", "reranking", "rag", "diversity", "cosine-similarity"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov", "ruff"]
+
+[project.urls]
+Repository = "https://github.com/synclab-technologies/mmr-rerank"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mmr_rerank"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
